@@ -23,7 +23,7 @@ body {
     background-color: var(--bg-creme);
     background-image:
         linear-gradient(rgba(251, 246, 240, 0.72), rgba(251, 246, 240, 0.72)),
-        url('/static/assets/fond-choconath.png'),
+        url('assets/fond-choconath.png'),
         radial-gradient(circle at top left, #f3e6d6 0%, #fbf6f0 55%, #ead8c3 100%);
     background-size: cover;
     background-attachment: fixed;

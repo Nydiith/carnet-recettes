@@ -1,17 +1,17 @@
-// Catalogue relié aux photos de static/assets/ 
+// Catalogue relié aux photos de 'static/assets/ 
 const catalogue = [
     {
         nom: "Confiserie",
-        image: "/static/assets/oursons-guimauve.jpg",
+        image: "/'static/assets/oursons-guimauve.jpg",
         sousCategories: [
             {
                 nom: "Guimauve",
-                image: "/static/assets/oursons-guimauve.jpg",
+                image: "/'static/assets/oursons-guimauve.jpg",
                 variantes: [
-                    { nom: "Ourson guimauve chocolat lait", recetteId: "ourson_guimauve", image: "/static/assets/oursons-guimauve.jpg" },
-                    { nom: "Rennes guimauve de Noël", recetteId: "ourson_guimauve", image: "/static/assets/rennes-noel.jpeg" },
-                    { nom: "Manala guimauve", recetteId: "ourson_guimauve", image: "/static/assets/manala-noel.png" },
-                    { nom: "Fantôme guimauve (Halloween)", recetteId: "ourson_guimauve", image: "/static/assets/fantome-halloween.png" }
+                    { nom: "Ourson guimauve chocolat lait", recetteId: "ourson_guimauve", image: "/'static/assets/oursons-guimauve.jpg" },
+                    { nom: "Rennes guimauve de Noël", recetteId: "ourson_guimauve", image: "/'static/assets/rennes-noel.jpeg" },
+                    { nom: "Manala guimauve", recetteId: "ourson_guimauve", image: "/'static/assets/manala-noel.png" },
+                    { nom: "Fantôme guimauve (Halloween)", recetteId: "ourson_guimauve", image: "/'static/assets/fantome-halloween.png" }
                 ]
             },
             { nom: "Pâte de fruit", variantes: [{ nom: "Pâte de fruit passion", recetteId: "ourson_guimauve" }] },
@@ -20,57 +20,57 @@ const catalogue = [
     },
     {
         nom: "Noël & Fêtes",
-        image: "/static/assets/buche-noel.webp",
+        image: "/'static/assets/buche-noel.webp",
         sousCategories: [
             {
                 nom: "Bûches",
-                image: "/static/assets/buche-framboise-pistache.jpg",
+                image: "/'static/assets/buche-framboise-pistache.jpg",
                 variantes: [
-                    { nom: "Bûche framboise pistache", recetteId: "eclair_choco", image: "/static/assets/buche-framboise-pistache.jpg" },
-                    { nom: "Bûche chocolat blanc", recetteId: "eclair_choco", image: "/static/assets/buche-chocolat-blanc.png" },
-                    { nom: "Bûche Noël chocolat crème", recetteId: "eclair_choco", image: "/static/assets/buche-noel-chocolat-creme.jpg" },
-                    { nom: "Bûche festive de Noël", recetteId: "eclair_choco", image: "/static/assets/buche-noel.webp" }
+                    { nom: "Bûche framboise pistache", recetteId: "eclair_choco", image: "/'static/assets/buche-framboise-pistache.jpg" },
+                    { nom: "Bûche chocolat blanc", recetteId: "eclair_choco", image: "/'static/assets/buche-chocolat-blanc.png" },
+                    { nom: "Bûche Noël chocolat crème", recetteId: "eclair_choco", image: "/'static/assets/buche-noel-chocolat-creme.jpg" },
+                    { nom: "Bûche festive de Noël", recetteId: "eclair_choco", image: "/'static/assets/buche-noel.webp" }
                 ]
             },
             {
                 nom: "Chocolats de Noël",
-                image: "/static/assets/chocolat-noel.png",
+                image: "/'static/assets/chocolat-noel.png",
                 variantes: [
-                    { nom: "Assortiment chocolats de Noël", recetteId: "ourson_guimauve", image: "/static/assets/chocolat-noel.png" },
-                    { nom: "Manala de Noël", recetteId: "ourson_guimauve", image: "/static/assets/manala-noel.png" }
+                    { nom: "Assortiment chocolats de Noël", recetteId: "ourson_guimauve", image: "/'static/assets/chocolat-noel.png" },
+                    { nom: "Manala de Noël", recetteId: "ourson_guimauve", image: "/'static/assets/manala-noel.png" }
                 ]
             }
         ]
     },
     {
         nom: "Chocolat",
-        image: "/static/assets/tablette-chocolat-dubai.jpg",
+        image: "/'static/assets/tablette-chocolat-dubai.jpg",
         sousCategories: [
             {
                 nom: "Tablettes",
-                image: "/static/assets/tablette-chocolat-dubai.jpg",
+                image: "/'static/assets/tablette-chocolat-dubai.jpg",
                 variantes: [
-                    { nom: "Tablette Dubaï (Kadaïf & Pistache)", recetteId: "ourson_guimauve", image: "/static/assets/tablette-chocolat-dubai.jpg" },
+                    { nom: "Tablette Dubaï (Kadaïf & Pistache)", recetteId: "ourson_guimauve", image: "/'static/assets/tablette-chocolat-dubai.jpg" },
                     { nom: "Tablette façon Twix", recetteId: "ourson_guimauve" }
                 ]
             },
-            { nom: "Bonbons pralinés", image: "/static/assets/chocolat-noel.png", variantes: [{ nom: "Bonbons praliné noisette", recetteId: "ourson_guimauve", image: "/static/assets/chocolat-noel.png" }] },
+            { nom: "Bonbons pralinés", image: "/'static/assets/chocolat-noel.png", variantes: [{ nom: "Bonbons praliné noisette", recetteId: "ourson_guimauve", image: "/'static/assets/chocolat-noel.png" }] },
             { nom: "Pâte à tartiner", variantes: [{ nom: "Pâte à tartiner maison", recetteId: "ourson_guimauve" }] }
         ]
     },
     {
         nom: "Tarte",
-        image: "/static/assets/tarte-citron-meringuee.jpg",
+        image: "/'static/assets/tarte-citron-meringuee.jpg",
         sousCategories: [
             {
                 nom: "Tarte citron meringuée",
-                image: "/static/assets/tarte-citron-meringuee.jpg",
-                variantes: [{ nom: "Tarte citron meringuée", recetteId: "eclair_choco", image: "/static/assets/tarte-citron-meringuee.jpg" }]
+                image: "/'static/assets/tarte-citron-meringuee.jpg",
+                variantes: [{ nom: "Tarte citron meringuée", recetteId: "eclair_choco", image: "/'static/assets/tarte-citron-meringuee.jpg" }]
             },
             {
                 nom: "Tarte rhubarbe meringuée",
-                image: "/static/assets/tarte-rhubarbe-meringuee.png",
-                variantes: [{ nom: "Tarte rhubarbe meringuée", recetteId: "eclair_choco", image: "/static/assets/tarte-rhubarbe-meringuee.png" }]
+                image: "/'static/assets/tarte-rhubarbe-meringuee.png",
+                variantes: [{ nom: "Tarte rhubarbe meringuée", recetteId: "eclair_choco", image: "/'static/assets/tarte-rhubarbe-meringuee.png" }]
             },
             { nom: "Tarte crunchy cacahuète", variantes: [{ nom: "Tarte crunchy cacahuète", recetteId: "eclair_choco" }] },
             { nom: "Tarte vanille pécan", variantes: [{ nom: "Tarte vanille pécan", recetteId: "eclair_choco" }] }
