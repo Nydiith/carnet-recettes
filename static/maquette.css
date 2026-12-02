@@ -1,0 +1,384 @@
+:root {
+    --bg-caramel: #E5D1B8;
+    --bg-caramel-clair: #EFE2D2;
+    --bg-creme: #FBF6F0;
+    --choco-fonce: #4A2C2A;
+    --choco-moyen: #5C2C1D;
+    --choco-doux: #8C5843;
+    --accent-miel: #D98A3C;
+    --texte: #3B231A;
+    /* Ombre floutée douce comme sur l'aperçu */
+    --ombre-floue: 0 10px 28px rgba(74, 44, 42, 0.22), 0 4px 10px rgba(74, 44, 42, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Fond de page : utilise ton futur fond Canva s'il est dans static/assets/fond-choconath.jpg */
+body {
+    background-color: var(--bg-creme);
+    background-image:
+        linear-gradient(rgba(251, 246, 240, 0.72), rgba(251, 246, 240, 0.72)),
+        url('/static/assets/fond-choconath.png'),
+        radial-gradient(circle at top left, #f3e6d6 0%, #fbf6f0 55%, #ead8c3 100%);
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    color: var(--texte);
+    line-height: 1.5;
+    min-height: 100vh;
+}
+
+/* Barre de navigation */
+.navbar {
+    background-color: var(--choco-fonce);
+    color: #fff;
+    padding: 0.9rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 6px 20px rgba(46, 26, 20, 0.25);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+}
+
+.logo-img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent-miel);
+    background-color: #fff;
+}
+
+.brand h1 {
+    font-size: 1.45rem;
+    letter-spacing: 0.5px;
+}
+
+.brand span {
+    font-size: 0.82rem;
+    color: var(--bg-caramel);
+    display: block;
+}
+
+.nav-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* Boutons */
+.btn {
+    padding: 0.6rem 1.25rem;
+    border: none;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.2s ease;
+    font-size: 0.95rem;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background-color: var(--accent-miel);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background-color: #c4782d;
+}
+
+.btn-secondary {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #fff;
+}
+
+.btn-outline {
+    background-color: #fff;
+    color: var(--choco-moyen);
+    border: 1.5px solid var(--choco-moyen);
+}
+
+/* Conteneur principal transparent pour laisser respirer le fond Canva */
+.container {
+    max-width: 1120px;
+    margin: 2rem auto;
+    padding: 0 1.5rem 2.5rem 1.5rem;
+}
+
+/* Fil d'Ariane */
+.breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 1.2rem;
+    padding: 0.45rem 1rem;
+    background-color: rgba(229, 209, 184, 0.85);
+    border: 1.5px solid var(--choco-moyen);
+    border-radius: 12px;
+    font-size: 0.92rem;
+    color: var(--choco-fonce);
+    box-shadow: 0 4px 12px rgba(74, 44, 42, 0.12);
+}
+
+.breadcrumb span.link {
+    cursor: pointer;
+    text-decoration: underline;
+    font-weight: 700;
+}
+
+/* Bannière d'en-tête : style carte beige sable + contour foncé + ombre floutée */
+.section-header {
+    background-color: var(--bg-caramel);
+    color: var(--choco-moyen);
+    padding: 1.6rem 2rem;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    border: 1.5px solid var(--choco-moyen);
+    box-shadow: var(--ombre-floue);
+}
+
+.section-header h2 {
+    color: var(--choco-moyen);
+    font-size: 1.65rem;
+    font-weight: 800;
+    margin-bottom: 0.35rem;
+}
+
+.section-header p {
+    color: var(--texte);
+    font-size: 0.98rem;
+}
+
+/* Grille de cartes */
+.grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 1.8rem;
+}
+
+/* Cartes : fond beige sable, contour foncé net et ombre floutée */
+.card {
+    background-color: var(--bg-caramel);
+    border: 1.5px solid var(--choco-moyen);
+    border-radius: 16px;
+    padding: 1.1rem 1.1rem 1.3rem 1.1rem;
+    cursor: pointer;
+    box-shadow: var(--ombre-floue);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 34px rgba(74, 44, 42, 0.30);
+}
+
+/* Photo encadrée à l'intérieur de la carte avec fin contour foncé */
+.card-img {
+    width: 100%;
+    height: 185px;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    border: 1.5px solid var(--choco-moyen);
+    box-shadow: 0 4px 12px rgba(74, 44, 42, 0.15);
+}
+
+/* Visuel encadré quand il n'y a pas encore de photo */
+.card-placeholder {
+    width: 100%;
+    height: 185px;
+    background: linear-gradient(135deg, var(--bg-creme), var(--bg-caramel-clair));
+    border-radius: 12px;
+    border: 1.5px solid var(--choco-moyen);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--choco-moyen);
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 2.3rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.card-body {
+    padding-top: 1rem;
+    text-align: center;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card h3 {
+    color: var(--choco-moyen);
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+/* Fiche Recette & Calculateur */
+.recipe-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 1.6rem;
+}
+
+@media (max-width: 800px) {
+    .recipe-layout {
+        grid-template-columns: 1fr;
+    }
+    .container {
+        margin: 1rem;
+        padding: 1rem;
+    }
+}
+
+.panel {
+    background-color: var(--bg-caramel);
+    border-radius: 16px;
+    padding: 1.5rem;
+    border: 1.5px solid var(--choco-moyen);
+    box-shadow: var(--ombre-floue);
+}
+
+.panel h3 {
+    color: var(--choco-moyen);
+    border-bottom: 2px solid var(--choco-moyen);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Boîte Calculateur */
+.calculator-box {
+    background-color: var(--bg-creme);
+    border: 1.5px solid var(--choco-moyen);
+    border-radius: 14px;
+    padding: 1.2rem;
+    margin-bottom: 1.6rem;
+    box-shadow: var(--ombre-floue);
+}
+
+.calc-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: flex-end;
+    margin-top: 0.8rem;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.control-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--choco-moyen);
+}
+
+input[type="number"], input[type="text"], select, textarea {
+    padding: 0.55rem 0.8rem;
+    border: 1.5px solid var(--choco-moyen);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    background: #fff;
+}
+
+/* Liste ingrédients */
+.ing-list {
+    list-style: none;
+    background: var(--bg-creme);
+    border-radius: 12px;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--choco-moyen);
+}
+
+.ing-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.65rem 0.3rem;
+    border-bottom: 1px dashed #bfa58e;
+}
+
+.ing-item:last-child {
+    border-bottom: none;
+}
+
+.ing-qty {
+    font-weight: 700;
+    color: var(--choco-moyen);
+    background: var(--bg-caramel);
+    padding: 0.2rem 0.65rem;
+    border-radius: 8px;
+    border: 1px solid var(--choco-moyen);
+}
+
+.sub-recipe-tag {
+    background-color: var(--choco-fonce);
+    color: #fff;
+    font-size: 0.75rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 8px;
+    margin-left: 6px;
+    cursor: pointer;
+}
+
+.sub-recipe-tag:hover {
+    background-color: var(--accent-miel);
+}
+
+/* Étapes */
+.step-item {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 0.9rem;
+    background: var(--bg-creme);
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--choco-moyen);
+}
+
+.step-num {
+    min-width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--choco-moyen);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.85rem;
+}
+
+/* Formulaire création */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.hidden {
+    display: none !important;
+}

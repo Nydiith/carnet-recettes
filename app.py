@@ -16,6 +16,8 @@ def accueil():
     categories = conn.execute('SELECT * FROM categorie WHERE id_parent IS NULL').fetchall()
     conn.close()
     return render_template('accueil.html', categories=categories)
-
+@app.route('/maquette')
+def maquette():
+    return render_template('maquette.html')
 if __name__ == "__main__":
     app.run(debug=True)
