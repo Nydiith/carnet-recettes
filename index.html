@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChocoNath — Carnet de Recettes</title>
+    <link rel="stylesheet" href="static/maquette.css">
+</head>
+<body>
+
+    <!-- Barre supérieure -->
+    <header class="navbar">
+        <div class="brand" onclick="afficherAccueil()">
+            <img src="static/assets/logo.webp" alt="Logo ChocoNath" class="logo-img">
+            <div>
+                <h1>ChocoNath</h1>
+                <span>Atelier Pâtisserie & Chocolaterie</span>
+            </div>
+        </div>
+        <div class="nav-actions">
+            <button class="btn btn-secondary" onclick="afficherAccueil()">🏠 Accueil</button>
+            <button class="btn btn-primary" onclick="afficherFormulaire()">+ Nouvelle recette</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Fil d'Ariane dynamique -->
+        <nav id="breadcrumb" class="breadcrumb"></nav>
+
+        <!-- VUE 1 : ACCUEIL (CATÉGORIES NIVEAU 1) -->
+        <section id="vue-accueil">
+            <div class="section-header">
+                <h2>Quelle est la recette du jour?</h2>
+                <p>La recette du bonheur évidemment!</p>
+            </div>
+            <div id="grille-categories" class="grid-cards"></div>
+        </section>
+
+        <!-- VUE 2 : SOUS-CATÉGORIES (NIVEAU 2) OU VARIANTES (NIVEAU 3) -->
+        <section id="vue-navigation" class="hidden">
+            <div class="section-header">
+                <h2 id="nav-titre">Titre Catégorie</h2>
+                <p id="nav-sous-titre">Et un pincée de sucre pour un soupçon de bonheur!</p>
+            </div>
+            <div id="grille-navigation" class="grid-cards"></div>
+        </section>
+
+        <!-- VUE 3 : FICHE RECETTE + CALCULATEUR MOULES -->
+        <section id="vue-recette" class="hidden">
+            <div class="section-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+                <div>
+                    <h2 id="recette-titre">Nom de la recette</h2>
+                    <p id="recette-meta">Base : 16 pièces • Moule Ourson Matfer</p>
+                </div>
+                <button class="btn btn-outline" onclick="afficherFormulaire(true)">✏️ Modifier la recette</button>
+            </div>
+
+            <!-- Calculateur de quantités et de moules -->
+            <div class="calculator-box">
+                <strong>🧮 Calculateur de production & moules</strong>
+                <div class="calc-controls">
+                    <div class="control-group">
+                        <label for="select-moule">Moule utilisé :</label>
+                        <select id="select-moule" onchange="changerMoule()">
+                            <option value="16">Moule ourson Matfer (x16 empreintes)</option>
+                            <option value="12">Moule mini ourson Silikomart (x12 empreintes)</option>
+                            <option value="8">Moule souple PCB (x8 empreintes)</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="input-plaques">Nombre de moules / plaques :</label>
+                        <input type="number" id="input-plaques" value="1" min="1" max="50" oninput="recalculer()">
+                    </div>
+                    <div class="control-group">
+                        <label for="input-pieces">Ou nombre total de pièces :</label>
+                        <input type="number" id="input-pieces" value="16" min="1" max="1000" oninput="recalculerDepuisPieces()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="recipe-layout">
+                <!-- Colonne Ingrédients -->
+                <div class="panel">
+                    <h3>Ingrédients & Sous-recettes</h3>
+                    <ul id="liste-ingredients" class="ing-list"></ul>
+                    <p style="margin-top:1rem; font-size:0.85rem; color:#7A6B63;">
+                        💡 <em>Astuce : clique sur un badge <strong>Sous-recette</strong> pour voir le détail de sa préparation.</em>
+                    </p>
+                </div>
+
+                <!-- Colonne Étapes -->
+                <div class="panel">
+                    <h3>Étapes de préparation</h3>
+                    <div id="liste-etapes"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VUE 4 : FORMULAIRE AJOUT / MODIFICATION -->
+        <section id="vue-formulaire" class="hidden">
+            <div class="section-header">
+                <h2 id="form-titre">Ajouter une nouvelle création</h2>
+                <p>Aperçu de l'interface d'administration autonome (CRUD).</p>
+            </div>
+            <div class="panel">
+                <div class="form-grid">
+                    <div class="control-group">
+                        <label>Nom de la création</label>
+                        <input type="text" placeholder="Ex : Éclair Pistache Framboise">
+                    </div>
+                    <div class="control-group">
+                        <label>Catégorie / Sous-catégorie</label>
+                        <select>
+                            <option>Pâte à choux > Éclair</option>
+                            <option>Confiserie > Guimauve</option>
+                            <option>Entremets > Royal chocolat</option>
+                            <option>Chocolat > Tablettes</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label>Moule de référence</label>
+                        <select>
+                            <option>Moule ourson Matfer (x16)</option>
+                            <option>Moule mini ourson Silikomart (x12)</option>
+                            <option>Moule souple PCB oursons (x8)</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label>Rendement de base (pièces)</label>
+                        <input type="number" value="16">
+                    </div>
+                </div>
+
+                <div class="control-group" style="margin-bottom:1rem;">
+                    <label>Ingrédients ou Sous-recettes liées</label>
+                    <div style="display:flex; gap:8px; margin-top:4px;">
+                        <input type="number" placeholder="Qté (ex: 250)" style="width:130px;">
+                        <select style="width:100px;">
+                            <option>g</option>
+                            <option>L</option>
+                            <option>pce</option>
+                        </select>
+                        <input type="text" placeholder="Ingrédient ou sous-recette (ex: Ganache chocolat noir)" style="flex:1;">
+                    </div>
+                </div>
+
+                <div class="control-group" style="margin-bottom:1.5rem;">
+                    <label>Étapes de fabrication & notes techniques</label>
+                    <textarea rows="4" placeholder="1. Faire chauffer..."></textarea>
+                </div>
+
+                <div style="display:flex; gap:10px;">
+                    <button class="btn btn-primary" onclick="alert('Maquette : cette action enregistrera la recette dans SQLite !'); afficherAccueil();">💾 Enregistrer la recette</button>
+                    <button class="btn btn-outline" onclick="afficherAccueil()">Annuler</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="static:maquette.js"></script>
+</body>
+</html>
